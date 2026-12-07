@@ -1,0 +1,22 @@
+{
+  "name": "qrcodegenerator",
+  "version": "1.0.0",
+  "description": "Gerador de QR Code profissional com foco em alta legibilidade, personalização e folha de adesivos A4 para impressão.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sangbrl/qrcodegenerator.git"
+  },
+  "dependencies": {
+    "jspdf": "^4.0.0",
+    "qr-code-styling": "^1.9.2"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

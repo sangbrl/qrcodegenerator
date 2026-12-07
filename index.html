@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Studio — Gerador de QR Code Profissional para Impressão</title>
+    <meta
+      name="description"
+      content="Crie QR Codes profissionais para site, Wi-Fi, WhatsApp e contato com personalização completa, verificação de contraste e folha A4 de adesivos pronta para impressão."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM18 18h3v3h-3z" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">QR Studio</h1>
+            <p class="brand-sub">Alta legibilidade · Adesivos A4 · Exportação vetorial</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="btnOpenPrintSheetTop" class="btn btn-secondary btn-sm">
+            <span id="iconPrinterTop"></span>
+            <span>Folha A4 de Adesivos</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="studio-main">
+      <!-- Left Column: Editor Studio -->
+      <div class="studio-left">
+        <!-- Quick Church Presets + Type Selector -->
+        <section class="panel" aria-label="Tipo de QR Code">
+          <div class="panel-header">
+            <h2 class="panel-title">1. Escolha o tipo de QR Code</h2>
+            <div class="quick-presets-bar">
+              <button type="button" id="presetChurchSite" class="quick-chip">
+                <span id="iconPresetSite"></span>
+                Modelo: Site da Igreja
+              </button>
+              <button type="button" id="presetChurchWifi" class="quick-chip">
+                <span id="iconPresetWifi"></span>
+                Modelo: Wi-Fi da Igreja
+              </button>
+            </div>
+          </div>
+
+          <div class="type-grid" id="typeSelector" role="tablist" aria-label="Tipos de conteúdo"></div>
+        </section>
+
+        <!-- Dynamic Content Form -->
+        <section class="panel" aria-label="Conteúdo do QR Code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="contentPanelTitle">2. Dados do conteúdo</h2>
+            <p class="panel-hint" id="contentPanelHint">Atualização instantânea</p>
+          </div>
+
+          <div id="contentFormContainer" class="form-stack"></div>
+        </section>
+
+        <!-- Customization Studio -->
+        <section class="panel" aria-label="Personalização Visual">
+          <div class="panel-header">
+            <h2 class="panel-title">3. Personalização &amp; Impressão</h2>
+            <p class="panel-hint">Moldura, logo, estilo e qualidade</p>
+          </div>
+
+          <div class="tabs-bar" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="style" role="tab">Estilo &amp; Cores</button>
+            <button type="button" class="tab-btn" data-tab="logo" role="tab">Logo &amp; Ícone</button>
+            <button type="button" class="tab-btn" data-tab="frame" role="tab">Moldura / Adesivo</button>
+            <button type="button" class="tab-btn" data-tab="quality" role="tab">Qualidade</button>
+          </div>
+
+          <!-- TAB 1: Style & Colors -->
+          <div class="tab-pane active" data-pane="style">
+            <div>
+              <p class="section-label">Paletas recomendadas</p>
+              <div class="palette-row" id="paletteRow"></div>
+            </div>
+
+            <div>
+              <p class="section-label">Formato dos módulos</p>
+              <div class="option-grid" id="dotTypeGrid"></div>
+            </div>
+
+            <div class="form-row">
+              <div>
+                <p class="section-label">Cantos externos</p>
+                <div class="option-grid" id="cornerSquareGrid"></div>
+              </div>
+              <div>
+                <p class="section-label">Centro dos cantos</p>
+                <div class="option-grid option-grid-2" id="cornerDotGrid"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="fgColorPicker">Cor dos módulos</label>
+                <div class="color-control">
+                  <input type="color" id="fgColorPicker" value="#18181b" />
+                  <input type="text" id="fgColorHex" value="#18181B" maxlength="7" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="bgColorPicker">
+                  <span>Cor de fundo</span>
+                  <label class="checkbox-row" style="font-size: 12px; gap: 6px;">
+                    <input type="checkbox" id="bgTransparentCheck" />
+                    Transparente
+                  </label>
+                </label>
+                <div class="color-control" id="bgColorControl">
+                  <input type="color" id="bgColorPicker" value="#ffffff" />
+                  <input type="text" id="bgColorHex" value="#FFFFFF" maxlength="7" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <label class="checkbox-row">
+                <input type="checkbox" id="useGradientCheck" />
+                Usar degradê nos módulos
+              </label>
+
+              <div id="gradientControls" class="form-row" style="display: none;">
+                <div class="field">
+                  <label for="fgColor2Picker">Segunda cor do degradê</label>
+                  <div class="color-control">
+                    <input type="color" id="fgColor2Picker" value="#0f5132" />
+                    <input type="text" id="fgColor2Hex" value="#0F5132" maxlength="7" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="gradientTypeSelect">Direção / Tipo</label>
+                  <select id="gradientTypeSelect" class="select">
+                    <option value="linear">Linear (diagonal)</option>
+                    <option value="radial">Radial (centro)</option>
+                  </select>
+                </div>
+              </div>
+
+              <label class="checkbox-row">
+                <input type="checkbox" id="customCornerColorCheck" />
+                Usar cor diferente nos 3 cantos (olhos)
+              </label>
+
+              <div id="cornerColorWrap" class="field" style="display: none; max-width: 240px;">
+                <label for="cornerColorPicker">Cor dos cantos</label>
+                <div class="color-control">
+                  <input type="color" id="cornerColorPicker" value="#0f5132" />
+                  <input type="text" id="cornerColorHex" value="#0F5132" maxlength="7" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: Logo & Icon -->
+          <div class="tab-pane" data-pane="logo">
+            <div>
+              <p class="section-label">Ícones prontos para o centro</p>
+              <div class="badge-grid" id="badgeGrid"></div>
+            </div>
+
+            <div>
+              <p class="section-label">Ou envie o logo da sua igreja</p>
+              <div class="upload-box">
+                <div class="upload-info">
+                  <div class="upload-thumb" id="logoPreviewThumb"></div>
+                  <div>
+                    <p class="upload-text" id="logoUploadLabel">Enviar imagem (PNG, SVG ou JPG)</p>
+                    <p class="upload-sub">Fundo limpo é aplicado automaticamente atrás do logo</p>
+                  </div>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                  <label class="btn btn-secondary btn-sm" for="logoFileInput" style="cursor: pointer;">
+                    Escolher
+                  </label>
+                  <input type="file" id="logoFileInput" accept="image/*" hidden />
+                  <button type="button" id="btnRemoveLogo" class="btn btn-ghost btn-sm" style="display: none;">
+                    Remover
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <div class="range-header">
+                  <span>Tamanho do logo</span>
+                  <span id="logoSizeVal">32%</span>
+                </div>
+                <input type="range" id="logoSizeRange" class="range-input" min="18" max="42" value="32" />
+              </div>
+              <div class="field">
+                <div class="range-header">
+                  <span>Espaço ao redor do logo</span>
+                  <span id="logoMarginVal">6 px</span>
+                </div>
+                <input type="range" id="logoMarginRange" class="range-input" min="0" max="16" value="6" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Frame / Sticker -->
+          <div class="tab-pane" data-pane="frame">
+            <div>
+              <p class="section-label">Estilo do adesivo / etiqueta</p>
+              <div class="option-grid option-grid-4" id="frameStyleGrid"></div>
+            </div>
+
+            <div id="frameFieldsWrap" class="form-stack">
+              <div class="form-row">
+                <div class="field">
+                  <label for="frameTitleInput">Título do adesivo</label>
+                  <input type="text" id="frameTitleInput" class="input" placeholder="Ex: WI-FI DA IGREJA" maxlength="36" />
+                </div>
+                <div class="field">
+                  <label for="frameSubtitleInput">Subtítulo / instrução</label>
+                  <input type="text" id="frameSubtitleInput" class="input" placeholder="Ex: Aponte a câmera para conectar" maxlength="48" />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="frameAccentPicker">Cor de destaque da moldura</label>
+                  <div class="color-control">
+                    <input type="color" id="frameAccentPicker" value="#18181b" />
+                    <input type="text" id="frameAccentHex" value="#18181B" maxlength="7" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="frameTextPicker">Cor do texto da faixa</label>
+                  <div class="color-control">
+                    <input type="color" id="frameTextPicker" value="#ffffff" />
+                    <input type="text" id="frameTextHex" value="#FFFFFF" maxlength="7" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 4: Quality & Scannability -->
+          <div class="tab-pane" data-pane="quality">
+            <div>
+              <p class="section-label">Nível de correção de erro (ECC)</p>
+              <div class="option-grid option-grid-4" id="eccGrid"></div>
+              <p class="field-helper" style="margin-top: 8px;">
+                Para adesivos físicos colados em bancos, use <strong>Alta (H)</strong>: o QR continua funcionando mesmo com pequenos arranhões, reflexo ou logo no centro.
+              </p>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <div class="range-header">
+                  <span>Zona silenciosa (margem branca)</span>
+                  <span id="qrMarginVal">12 px</span>
+                </div>
+                <input type="range" id="qrMarginRange" class="range-input" min="4" max="32" value="12" />
+              </div>
+
+              <div class="field">
+                <label for="exportSizeSelect">Resolução do arquivo PNG</label>
+                <select id="exportSizeSelect" class="select">
+                  <option value="512">512 × 512 px (Digital / WhatsApp)</option>
+                  <option value="1024" selected>1024 × 1024 px (Impressão padrão)</option>
+                  <option value="2048">2048 × 2048 px (Gráfica · 300 DPI)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Live Preview & Export -->
+      <aside class="studio-right" aria-label="Prévia e Exportação">
+        <div class="preview-panel">
+          <div class="preview-stage">
+            <div id="stickerPreview" class="sticker-preview">
+              <div id="stickerHeader" class="sticker-header" style="display: none;"></div>
+              <div id="qrCanvasMount" class="sticker-qr-wrap"></div>
+              <div id="stickerBannerBottom" class="sticker-banner-bottom" style="display: none;"></div>
+              <div id="stickerFooter" class="sticker-footer" style="display: none;">
+                <p id="stickerFooterTitle" class="sticker-footer-title"></p>
+                <p id="stickerFooterSub" class="sticker-footer-sub"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Scannability Diagnostics -->
+          <div id="scanDiagnostics" class="scan-card excellent" role="status" aria-live="polite"></div>
+
+          <!-- Export Actions -->
+          <div class="export-primary-row">
+            <button type="button" id="btnDownloadPng" class="btn btn-primary">
+              <span id="iconDownloadPng"></span>
+              <span>Baixar PNG (Alta Res.)</span>
+            </button>
+            <button type="button" id="btnCopyPng" class="btn btn-secondary" title="Copiar imagem">
+              <span id="iconCopy"></span>
+            </button>
+          </div>
+
+          <div class="export-grid">
+            <button type="button" id="btnDownloadSvg" class="btn btn-secondary">
+              <span id="iconDownloadSvg"></span>
+              <span>SVG (Vetorial)</span>
+            </button>
+            <button type="button" id="btnDownloadPdf" class="btn btn-secondary">
+              <span id="iconDownloadPdf"></span>
+              <span>PDF (Impressão)</span>
+            </button>
+          </div>
+
+          <button type="button" id="btnSaveToQueue" class="btn btn-dark" style="width: 100%;">
+            <span id="iconSaveQueue"></span>
+            <span>Salvar na Fila de Adesivos A4</span>
+          </button>
+        </div>
+
+        <!-- Saved QRs / Print Queue -->
+        <section class="queue-panel" aria-label="Fila de Adesivos Salvos">
+          <div class="queue-header">
+            <h2 class="queue-title">
+              <span>Fila de Adesivos</span>
+              <span class="queue-count" id="queueCount">0</span>
+            </h2>
+            <button type="button" id="btnOpenPrintSheet" class="btn btn-secondary btn-sm">
+              <span id="iconPrinterQueue"></span>
+              <span>Montar Folha A4</span>
+            </button>
+          </div>
+          <div id="queueList" class="queue-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Modal: Folha A4 de Adesivos -->
+    <div id="printModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 class="modal-title" id="printModalTitle">Folha A4 de Adesivos para Impressão</h2>
+          <button type="button" id="btnClosePrintModal" class="icon-btn" aria-label="Fechar"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="form-stack">
+            <div>
+              <p class="section-label">Modo da folha A4</p>
+              <div class="option-grid option-grid-2" id="sheetModeGrid">
+                <button type="button" class="opt-btn active" data-mode="grid">
+                  <span>Grade Individual</span>
+                  <small>1 QR por adesivo</small>
+                </button>
+                <button type="button" class="opt-btn" data-mode="dual">
+                  <span>Cartão Duplo (2 em 1)</span>
+                  <small>Site + Wi-Fi lado a lado</small>
+                </button>
+              </div>
+            </div>
+
+            <div id="dualModeControls" class="form-stack" style="display: none;">
+              <div class="field">
+                <label for="dualHeaderInput">Título no topo do cartão duplo</label>
+                <input
+                  type="text"
+                  id="dualHeaderInput"
+                  class="input"
+                  value="BEM-VINDO À NOSSA IGREJA"
+                  placeholder="Ex: BEM-VINDO À NOSSA IGREJA"
+                />
+              </div>
+              <div class="field">
+                <label for="dualLeftSelect">QR Code da Esquerda</label>
+                <select id="dualLeftSelect" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="dualRightSelect">QR Code da Direita</label>
+                <select id="dualRightSelect" class="select"></select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="perPageSelect">Quantidade de adesivos por folha A4</label>
+              <select id="perPageSelect" class="select"></select>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="cutMarksCheck" checked />
+              Mostrar marcas pontilhadas de corte
+            </label>
+
+            <p class="field-helper" id="sheetHelperNote">
+              Dica: Salve o QR do <strong>Site</strong> e o QR do <strong>Wi-Fi</strong> na fila para montar cartões duplos prontos para colar atrás dos bancos.
+            </p>
+          </div>
+
+          <div class="a4-stage">
+            <div id="a4PreviewPaper" class="a4-paper"></div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="btnClosePrintModalFooter" class="btn btn-secondary">Fechar</button>
+          <button type="button" id="btnGenerateA4Pdf" class="btn btn-primary">
+            <span id="iconDownloadA4"></span>
+            <span>Baixar PDF A4 (Pronto para Imprimir)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
